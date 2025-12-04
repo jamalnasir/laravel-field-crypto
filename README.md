@@ -1,5 +1,5 @@
 
-# Jamal / Laravel Field Crypto
+# Laravel Field Crypto
 
 Field‑level encryption and masking for Laravel 10 & 11 using libsodium (XChaCha20‑Poly1305).
 
