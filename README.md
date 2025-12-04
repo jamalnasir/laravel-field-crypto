@@ -14,6 +14,17 @@ Field‑level encryption and masking for Laravel 10 & 11 using libsodium (XChaCh
 
 ## Installation
 
+**Prerequisites:**
+
+    This package requires the `sodium` PHP extension (`ext-sodium`) to perform cryptographic operations. Ensure this extension is enabled in your PHP environment before proceeding.
+
+    To install the extension:
+
+    *   **Ubuntu/Debian:** `sudo apt-get install php-sodium`
+    *   **CentOS/RHEL:** `sudo yum install php-sodium`
+    *   **macOS (via Homebrew):** The extension is typically bundled with PHP. If missing, verify your installation or reinstall PHP.
+    *   **Windows:** Enable `extension=sodium` in your `php.ini` file.
+
 ```bash
 composer require jamal/laravel-field-crypto
 php artisan vendor:publish --provider="Jamal\FieldCrypto\FieldCryptoServiceProvider" --tag=config
