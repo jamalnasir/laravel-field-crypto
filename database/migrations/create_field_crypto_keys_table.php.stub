@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function getConnection(): ?string
+    {
+        return config('field-crypto.database.connection');
+    }
+
+    public function up(): void
+    {
+        Schema::connection($this->getConnection())->create($this->table(), function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->unsignedInteger('version');
+            $table->text('wrapped_key');
+            $table->timestamp('created_at')->nullable();
+
+            $table->unique(['name', 'version']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::connection($this->getConnection())->dropIfExists($this->table());
+    }
+
+    private function table(): string
+    {
+        return config('field-crypto.database.table', 'field_crypto_keys');
+    }
+};

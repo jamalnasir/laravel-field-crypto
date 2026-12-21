@@ -1,0 +1,48 @@
+{
+    "name": "jamal/laravel-field-crypto",
+    "description": "Field-level encryption, masking and key rotation for Eloquent using libsodium (XChaCha20-Poly1305).",
+    "keywords": ["laravel", "encryption", "eloquent", "sodium", "masking", "key-rotation"],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-sodium": "*",
+        "ext-mbstring": "*",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jamal\\FieldCrypto\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Jamal\\FieldCrypto\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Jamal\\FieldCrypto\\FieldCryptoServiceProvider"
+            ],
+            "aliases": {
+                "FieldCrypto": "Jamal\\FieldCrypto\\Facades\\FieldCrypto"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
